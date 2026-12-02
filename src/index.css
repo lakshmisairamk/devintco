@@ -1,1 +1,78 @@
 @import "tailwindcss";
+
+@theme {
+  /* Color Palette: Experimental Future Lab */
+  --color-lab-obsidian: #05070d;
+  --color-lab-navy: #0b1020;
+  --color-lab-surface: #11182b;
+  --color-lab-violet: #7c3aed;
+  --color-lab-violet-glow: #8b5cf6;
+  --color-lab-cyan: #06b6d4;
+  --color-lab-cyan-glow: #22d3ee;
+  --color-lab-silver: #e2e8f0;
+  --color-lab-muted: #94a3b8;
+  --color-lab-border: rgba(148, 163, 184, 0.18);
+
+  /* Typography */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-lab-obsidian);
+    color: var(--color-lab-silver);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    background-color: var(--color-lab-obsidian);
+    color: var(--color-lab-silver);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    color: #f8fafc;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: rgba(124, 58, 237, 0.35);
+    color: #f8fafc;
+  }
+
+  /* Accessible keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid var(--color-lab-cyan-glow);
+    outline-offset: 3px;
+  }
+}
+
+/* Respect user OS preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
