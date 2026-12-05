@@ -1,8 +1,12 @@
+import { useId } from 'react'
+
 /**
  * Renders a distinct, lightweight SVG/CSS laboratory visualization
  * for each experimental concept so every card has its own visual identity.
  */
 function ExperimentVisual({ visualType }) {
+  const spatialGlowId = useId()
+
   switch (visualType) {
     case 'spatial-lab':
       return (
@@ -13,13 +17,13 @@ function ExperimentVisual({ visualType }) {
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
-            <radialGradient id="expSpatialGlow" cx="50%" cy="50%" r="50%">
+            <radialGradient id={spatialGlowId} cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.35" />
               <stop offset="65%" stopColor="#7c3aed" stopOpacity="0.15" />
               <stop offset="100%" stopColor="#05070d" stopOpacity="0" />
             </radialGradient>
           </defs>
-          <circle cx="160" cy="80" r="64" fill="url(#expSpatialGlow)" />
+          <circle cx="160" cy="80" r="64" fill={`url(#${spatialGlowId})`} />
           <ellipse
             cx="160"
             cy="80"
