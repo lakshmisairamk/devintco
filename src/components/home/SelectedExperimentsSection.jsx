@@ -1,6 +1,7 @@
 import { EXPERIMENTS } from '../../data/experiments'
 import ExperimentCard from '../cards/ExperimentCard'
 import Button from '../ui/Button'
+import Reveal from '../ui/Reveal'
 import SectionHeader from '../ui/SectionHeader'
 
 /**
@@ -40,8 +41,10 @@ function SelectedExperimentsSection() {
 
         {/* 1-column mobile, 2-column tablet & desktop grid */}
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {featuredExperiments.map((experiment) => (
-            <ExperimentCard key={experiment.id} experiment={experiment} />
+          {featuredExperiments.map((experiment, index) => (
+            <Reveal key={experiment.id} delay={(index % 2) * 90} className="grid">
+              <ExperimentCard experiment={experiment} />
+            </Reveal>
           ))}
         </div>
       </div>

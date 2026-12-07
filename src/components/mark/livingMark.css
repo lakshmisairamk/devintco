@@ -1,0 +1,111 @@
+/* DEVINTCO Living Mark: reveal choreography, ambient colour, edge lights.
+   Everything animated here uses transform/opacity/clip-path only (no layout shift). */
+
+.lm-hero {
+  --lm-cyan: #22d3ee;
+  --lm-blue: #2f6bff;
+  --lm-violet: #7c3aed;
+  --lm-magenta: #d946ef;
+  --lm-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Text reveal ---------- */
+.lm-hero:not(.lm-go) .lm-reveal { opacity: 0; }
+
+.lm-line { display: block; }
+
+.lm-go .lm-reveal-x {
+  animation: lm-x-in var(--lm-dur, 1.2s) var(--lm-ease) var(--lm-delay, 0s) both;
+}
+.lm-go .lm-reveal-up {
+  animation: lm-up-in var(--lm-dur, 0.6s) var(--lm-ease) var(--lm-delay, 0s) both;
+}
+
+@keyframes lm-x-in {
+  from { opacity: 0; transform: translate3d(-3.5%, 0, 0); clip-path: inset(-0.25em 100% -0.25em -0.05em); }
+  to   { opacity: 1; transform: none; clip-path: inset(-0.25em -0.15em -0.25em -0.05em); }
+}
+@keyframes lm-up-in {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Ambient colour field (behind the canvas, scroll-responsive) ---------- */
+.lm-ambient { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+.lm-blob {
+  position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%;
+  will-change: transform, opacity; opacity: 0;
+}
+.lm-go .lm-blob.b1 { opacity: calc(0.85 - var(--lm-scroll, 0) * 0.25); transition: opacity 1.6s ease 0.2s; }
+.lm-go .lm-blob.b2 { opacity: calc(0.55 + var(--lm-scroll, 0) * 0.45); transition: opacity 1.6s ease 0.2s; }
+.lm-go .lm-blob.b3 { opacity: calc(0.45 + var(--lm-scroll, 0) * 0.55); transition: opacity 1.6s ease 0.2s; }
+.lm-blob.b1 { left: 38%; top: -26%; background: radial-gradient(closest-side, rgba(34,211,238,0.18), rgba(34,211,238,0) 100%); animation: lm-drift-a 42s ease-in-out infinite alternate; }
+.lm-blob.b2 { left: 58%; top: 18%;  background: radial-gradient(closest-side, rgba(124,58,237,0.24), rgba(124,58,237,0) 100%); animation: lm-drift-b 51s ease-in-out infinite alternate; }
+.lm-blob.b3 { left: 30%; top: 44%;  background: radial-gradient(closest-side, rgba(37,99,235,0.18), rgba(217,70,239,0.08) 55%, rgba(37,99,235,0) 100%); animation: lm-drift-c 47s ease-in-out infinite alternate; }
+
+@keyframes lm-drift-a { from { transform: translate3d(-6vw, 2vh, 0); } to { transform: translate3d(8vw, 8vh, 0); } }
+@keyframes lm-drift-b { from { transform: translate3d(6vw, -4vh, 0); } to { transform: translate3d(-9vw, 6vh, 0); } }
+@keyframes lm-drift-c { from { transform: translate3d(-4vw, 6vh, 0); } to { transform: translate3d(10vw, -6vh, 0); } }
+
+/* ---------- Top / bottom edge lights ---------- */
+.lm-edge {
+  position: absolute; left: 0; right: 0; z-index: 11; pointer-events: none; overflow: hidden;
+  height: min(10vh, 84px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  opacity: 0;
+}
+.lm-go .lm-edge { opacity: 1; transition: opacity 2.2s ease 0.6s; }
+.lm-edge-top { top: 0; }
+.lm-edge-bottom { bottom: 0; }
+
+.lm-edge-glow {
+  position: absolute; inset: 0; opacity: 0.26;
+  filter: blur(6px);
+  animation: lm-breathe 11s ease-in-out infinite alternate;
+}
+.lm-edge-top .lm-edge-glow { -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 72%); mask-image: linear-gradient(to bottom, #000 0%, transparent 72%); }
+.lm-edge-bottom .lm-edge-glow { -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 72%); mask-image: linear-gradient(to top, #000 0%, transparent 72%); }
+
+.lm-edge-line { position: absolute; left: 0; right: 0; height: 1px; opacity: 0.85; }
+.lm-edge-top .lm-edge-line { top: 0; }
+.lm-edge-bottom .lm-edge-line { bottom: 0; }
+
+/* Seamless colour flow: silver-white/cyan layer blends into blue/violet/magenta on scroll. */
+.lm-flow {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 300%;
+  background-size: 33.3334% 100%; background-repeat: repeat-x;
+  will-change: transform, opacity;
+  animation: lm-flow 38s linear infinite;
+}
+.lm-flow-cool {
+  background-image: linear-gradient(90deg, #e2e8f0 0%, #22d3ee 28%, #e2e8f0 55%, #2563eb 80%, #e2e8f0 100%);
+  opacity: calc(1 - var(--lm-scroll, 0) * 0.55);
+}
+.lm-flow-deep {
+  background-image: linear-gradient(90deg, #2563eb 0%, #7c3aed 35%, #d946ef 62%, #4338ca 82%, #2563eb 100%);
+  opacity: calc(0.12 + var(--lm-scroll, 0) * 0.88);
+}
+.lm-edge-bottom .lm-flow { animation-direction: reverse; animation-duration: 44s; }
+
+@keyframes lm-flow { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-33.3334%, 0, 0); } }
+@keyframes lm-breathe { from { opacity: 0.18; } to { opacity: 0.34; } }
+
+/* ---------- Pause when scrolled out of view ---------- */
+.lm-paused .lm-flow, .lm-paused .lm-blob, .lm-paused .lm-edge-glow { animation-play-state: paused; }
+
+/* ---------- Mobile: lighter atmosphere ---------- */
+@media (max-width: 767px) {
+  .lm-edge { height: 52px; }
+  .lm-blob.b3 { display: none; }
+  .lm-blob { width: 90vmax; height: 90vmax; }
+  .lm-edge-glow { opacity: 0.2; animation: none; }
+}
+
+/* ---------- Reduced motion: static, attractive, nothing moves ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .lm-hero .lm-reveal { opacity: 1 !important; animation: none !important; transform: none !important; clip-path: none !important; }
+  .lm-blob, .lm-edge { opacity: 1 !important; transition: none !important; }
+  .lm-blob, .lm-flow, .lm-edge-glow { animation: none !important; }
+  .lm-edge-glow { opacity: 0.3; }
+}

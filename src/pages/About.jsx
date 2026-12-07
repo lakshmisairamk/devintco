@@ -1,5 +1,6 @@
 import Button from '../components/ui/Button'
 import LabBackground from '../components/ui/LabBackground'
+import Reveal from '../components/ui/Reveal'
 import SectionHeader from '../components/ui/SectionHeader'
 import { PHILOSOPHY_PILLARS, STUDIO_INTRO } from '../data/labOverview'
 
@@ -45,7 +46,7 @@ function About() {
         <LabBackground />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="max-w-3xl">
+          <Reveal className="max-w-3xl">
             <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-lab-border bg-lab-surface/75 px-3.5 py-1.5 backdrop-blur-sm">
               <span
                 aria-hidden="true"
@@ -76,7 +77,7 @@ function About() {
               engineering—turning ambitious ideas into clear, resilient web
               experiences.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -106,11 +107,13 @@ function About() {
 
             {/* Right sequential manifest rows */}
             <div className="space-y-4 lg:col-span-7">
-              {PHILOSOPHY_PILLARS.map((pillar) => {
+              {PHILOSOPHY_PILLARS.map((pillar, index) => {
                 const isCyan = pillar.accent === 'cyan'
                 return (
-                  <article
+                  <Reveal
                     key={pillar.number}
+                    as="article"
+                    delay={index * 80}
                     className={`flex flex-col gap-3 rounded-xl border border-lab-border border-l-2 bg-lab-surface/65 p-6 backdrop-blur-sm sm:flex-row sm:items-start sm:gap-6 ${
                       isCyan
                         ? 'border-l-lab-cyan-glow'
@@ -133,7 +136,7 @@ function About() {
                         {pillar.description}
                       </p>
                     </div>
-                  </article>
+                  </Reveal>
                 )
               })}
             </div>
@@ -158,11 +161,13 @@ function About() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {STUDIO_PRINCIPLES.map((principle) => {
+            {STUDIO_PRINCIPLES.map((principle, index) => {
               const isCyan = principle.accent === 'cyan'
               return (
-                <article
+                <Reveal
                   key={principle.code}
+                  as="article"
+                  delay={(index % 2) * 90}
                   className="rounded-xl border border-lab-border bg-lab-surface/65 p-6 backdrop-blur-sm sm:p-7"
                 >
                   <span
@@ -180,7 +185,7 @@ function About() {
                   <p className="mt-3 text-sm leading-relaxed text-lab-muted sm:text-base">
                     {principle.description}
                   </p>
-                </article>
+                </Reveal>
               )
             })}
           </div>
@@ -193,7 +198,7 @@ function About() {
         className="bg-lab-obsidian py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-lab-border bg-lab-navy/65 p-8 backdrop-blur-md lg:flex-row lg:items-center lg:p-10">
+          <Reveal className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-lab-border bg-lab-navy/65 p-8 backdrop-blur-md lg:flex-row lg:items-center lg:p-10">
             <SectionHeader
               id="about-cta-heading"
               eyebrow="NEXT STEP // EXPLORE OR CONNECT"
@@ -213,7 +218,7 @@ function About() {
                 </span>
               </Button>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>

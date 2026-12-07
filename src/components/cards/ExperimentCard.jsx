@@ -209,7 +209,7 @@ function ExperimentCard({ experiment }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-lab-border bg-lab-surface/65 backdrop-blur-sm transition-colors duration-200 hover:border-lab-cyan/50 hover:bg-lab-navy/85">
       {/* Top Specimen Viewport */}
-      <div className="relative h-44 w-full overflow-hidden border-b border-lab-border bg-lab-obsidian/80 p-3 sm:h-48">
+      <div className="relative h-44 w-full overflow-hidden border-b border-lab-border bg-lab-obsidian/80 p-3 sm:h-48 lg:h-52">
         {/* Subtle coordinate grid inside viewport */}
         <div
           aria-hidden="true"
@@ -251,17 +251,17 @@ function ExperimentCard({ experiment }) {
       </div>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col justify-between p-6">
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>
           <span className="font-mono text-[11px] tracking-widest text-lab-muted uppercase">
             {category}
           </span>
 
-          <h3 className="mt-2 font-display text-xl font-bold text-white transition-colors duration-200 group-hover:text-lab-cyan-glow sm:text-2xl">
+          <h3 className="mt-2 font-display text-lg font-bold text-white transition-colors duration-200 group-hover:text-lab-cyan-glow sm:text-xl lg:text-2xl">
             {title}
           </h3>
 
-          <p className="mt-3 text-sm leading-relaxed text-lab-muted sm:text-base">
+          <p className="mt-2.5 text-sm leading-relaxed text-lab-muted sm:mt-3 sm:text-base">
             {summary}
           </p>
         </div>
@@ -269,7 +269,7 @@ function ExperimentCard({ experiment }) {
         {/* Technology tags */}
         <ul
           aria-label={`${title} technologies`}
-          className="mt-6 flex flex-wrap gap-2 border-t border-lab-border pt-4"
+          className="mt-5 flex flex-wrap gap-1.5 border-t border-lab-border pt-4 sm:mt-6 sm:gap-2"
         >
           {stack.map((tech) => (
             <li

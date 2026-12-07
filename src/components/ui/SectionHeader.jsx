@@ -1,3 +1,5 @@
+import Reveal from './Reveal'
+
 /**
  * Reusable section header for consistent rhythm across DEVINTCO pages.
  */
@@ -12,7 +14,7 @@ function SectionHeader({
   const alignment = align === 'center' ? 'mx-auto text-center' : 'text-left'
 
   return (
-    <div className={`max-w-3xl ${alignment}`}>
+    <Reveal className={`max-w-3xl ${alignment}`}>
       {eyebrow && (
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-lab-border bg-lab-surface/75 px-3 py-1 backdrop-blur-sm">
           <span
@@ -42,7 +44,7 @@ function SectionHeader({
           {description}
         </p>
       )}
-    </div>
+    </Reveal>
   )
 }
 

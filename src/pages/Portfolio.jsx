@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ExperimentCard from '../components/cards/ExperimentCard'
 import Button from '../components/ui/Button'
 import LabBackground from '../components/ui/LabBackground'
+import Reveal from '../components/ui/Reveal'
 import SectionHeader from '../components/ui/SectionHeader'
 import { EXPERIMENT_CATEGORIES, EXPERIMENTS } from '../data/experiments'
 
@@ -23,7 +24,7 @@ function Portfolio() {
         <LabBackground />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="max-w-3xl">
+          <Reveal className="max-w-3xl">
             <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-lab-border bg-lab-surface/75 px-3.5 py-1.5 backdrop-blur-sm">
               <span
                 aria-hidden="true"
@@ -48,7 +49,7 @@ function Portfolio() {
               An evolving archive of concepts, prototypes, and architectural
               studies crafted inside the DEVINTCO digital laboratory.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -104,13 +105,19 @@ function Portfolio() {
             aria-live="polite"
             className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2"
           >
-            {filteredExperiments.map((experiment) => (
-              <ExperimentCard key={experiment.id} experiment={experiment} />
+            {filteredExperiments.map((experiment, index) => (
+              <Reveal
+                key={experiment.id}
+                delay={(index % 2) * 90}
+                className="grid"
+              >
+                <ExperimentCard experiment={experiment} />
+              </Reveal>
             ))}
           </div>
 
           {/* Bottom Inquiry Prompt */}
-          <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-2xl border border-lab-border bg-lab-navy/60 p-8 backdrop-blur-sm sm:flex-row sm:items-center">
+          <Reveal className="mt-16 flex flex-col items-start justify-between gap-6 rounded-2xl border border-lab-border bg-lab-navy/60 p-8 backdrop-blur-sm sm:flex-row sm:items-center">
             <SectionHeader
               eyebrow="COLLABORATE // LAB"
               title="Have a concept you want to"
@@ -125,7 +132,7 @@ function Portfolio() {
                 </span>
               </Button>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>

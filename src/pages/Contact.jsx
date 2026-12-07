@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Button from '../components/ui/Button'
 import LabBackground from '../components/ui/LabBackground'
+import Reveal from '../components/ui/Reveal'
 import SectionHeader from '../components/ui/SectionHeader'
 import { CAPABILITIES } from '../data/labOverview'
 
@@ -113,7 +114,7 @@ function Contact() {
         <LabBackground />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="max-w-3xl">
+          <Reveal className="max-w-3xl">
             <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-lab-border bg-lab-surface/75 px-3.5 py-1.5 backdrop-blur-sm">
               <span
                 aria-hidden="true"
@@ -139,7 +140,7 @@ function Contact() {
               Use the project inquiry interface below to outline your goals and
               preferred capabilities.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -161,9 +162,10 @@ function Contact() {
               />
 
               <div className="space-y-4">
-                {INQUIRY_GUIDANCE.map((item) => (
-                  <div
+                {INQUIRY_GUIDANCE.map((item, index) => (
+                  <Reveal
                     key={item.code}
+                    delay={index * 80}
                     className="rounded-xl border border-lab-border bg-lab-surface/60 p-5 backdrop-blur-sm"
                   >
                     <span className="font-mono text-[11px] font-medium tracking-widest text-lab-cyan-glow uppercase">
@@ -175,7 +177,7 @@ function Contact() {
                     <p className="mt-1.5 text-sm leading-relaxed text-lab-muted">
                       {item.description}
                     </p>
-                  </div>
+                  </Reveal>
                 ))}
               </div>
 
@@ -190,7 +192,7 @@ function Contact() {
             </div>
 
             {/* Right Column: Accessible Controlled Inquiry Form */}
-            <div className="lg:col-span-7">
+            <Reveal delay={120} className="lg:col-span-7">
               <div className="rounded-2xl border border-lab-border bg-lab-navy/65 p-6 backdrop-blur-md sm:p-8 lg:p-10">
                 <div className="mb-6 flex items-center justify-between border-b border-lab-border pb-4 font-mono text-xs tracking-widest uppercase">
                   <span className="text-lab-cyan-glow">
@@ -436,7 +438,7 @@ function Contact() {
                   </form>
                 )}
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

@@ -7,6 +7,7 @@ import {
 } from '../../data/labOverview'
 import ServiceCard from '../cards/ServiceCard'
 import Button from '../ui/Button'
+import Reveal from '../ui/Reveal'
 import SectionHeader from '../ui/SectionHeader'
 
 /**
@@ -65,11 +66,13 @@ function InsideLabSection() {
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {PHILOSOPHY_PILLARS.map((pillar) => {
+            {PHILOSOPHY_PILLARS.map((pillar, index) => {
               const isCyan = pillar.accent === 'cyan'
               return (
-                <article
+                <Reveal
                   key={pillar.number}
+                  as="article"
+                  delay={index * 80}
                   className="relative overflow-hidden rounded-xl border border-lab-border bg-lab-surface/65 p-6 backdrop-blur-sm"
                 >
                   {/* Top colored accent bar */}
@@ -97,7 +100,7 @@ function InsideLabSection() {
                   <p className="mt-3 text-sm leading-relaxed text-lab-muted">
                     {pillar.description}
                   </p>
-                </article>
+                </Reveal>
               )
             })}
           </div>
@@ -164,8 +167,9 @@ function InsideLabSection() {
           </div>
 
           {/* Active stage detail panel */}
-          <div
+          <Reveal
             aria-live="polite"
+            delay={120}
             className="mt-4 rounded-2xl border border-lab-border bg-lab-navy/75 p-6 backdrop-blur-md sm:p-8"
           >
             <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
@@ -198,7 +202,7 @@ function InsideLabSection() {
                 </p>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
 
         {/* 4. Eight Capabilities Preview + Link to Services */}
@@ -223,14 +227,15 @@ function InsideLabSection() {
 
           {/* 1-col mobile, 2-col tablet & desktop for optimal readability */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {CAPABILITIES.map((item) => (
-              <ServiceCard
-                key={item.number}
-                number={item.number}
-                tag={item.tag}
-                title={item.title}
-                description={item.description}
-              />
+            {CAPABILITIES.map((item, index) => (
+              <Reveal key={item.number} delay={(index % 2) * 90} className="grid">
+                <ServiceCard
+                  number={item.number}
+                  tag={item.tag}
+                  title={item.title}
+                  description={item.description}
+                />
+              </Reveal>
             ))}
           </div>
         </div>

@@ -1,6 +1,7 @@
 import ServiceCard from '../components/cards/ServiceCard'
 import Button from '../components/ui/Button'
 import LabBackground from '../components/ui/LabBackground'
+import Reveal from '../components/ui/Reveal'
 import SectionHeader from '../components/ui/SectionHeader'
 import { CAPABILITIES, PROCESS_STAGES } from '../data/labOverview'
 
@@ -15,7 +16,7 @@ function Services() {
         <LabBackground />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="max-w-3xl">
+          <Reveal className="max-w-3xl">
             <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-lab-border bg-lab-surface/75 px-3.5 py-1.5 backdrop-blur-sm">
               <span
                 aria-hidden="true"
@@ -53,7 +54,7 @@ function Services() {
                 Explore Experiments
               </Button>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -74,14 +75,19 @@ function Services() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {CAPABILITIES.map((capability) => (
-              <ServiceCard
+            {CAPABILITIES.map((capability, index) => (
+              <Reveal
                 key={capability.number}
-                number={capability.number}
-                tag={capability.tag}
-                title={capability.title}
-                description={capability.description}
-              />
+                delay={(index % 2) * 90}
+                className="grid"
+              >
+                <ServiceCard
+                  number={capability.number}
+                  tag={capability.tag}
+                  title={capability.title}
+                  description={capability.description}
+                />
+              </Reveal>
             ))}
           </div>
         </div>
@@ -104,9 +110,11 @@ function Services() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS_STAGES.map((stage) => (
-              <article
+            {PROCESS_STAGES.map((stage, index) => (
+              <Reveal
                 key={stage.id}
+                as="article"
+                delay={index * 80}
                 className="flex flex-col justify-between rounded-xl border border-lab-border bg-lab-surface/65 p-6 backdrop-blur-sm"
               >
                 <div>
@@ -132,7 +140,7 @@ function Services() {
                     {stage.outcome}
                   </p>
                 </div>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -144,7 +152,7 @@ function Services() {
         className="bg-lab-obsidian py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-lab-border bg-lab-navy/65 p-8 backdrop-blur-md lg:flex-row lg:items-center lg:p-10">
+          <Reveal className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-lab-border bg-lab-navy/65 p-8 backdrop-blur-md lg:flex-row lg:items-center lg:p-10">
             <SectionHeader
               id="services-cta-heading"
               eyebrow="NEXT STEP // COLLABORATE"
@@ -164,7 +172,7 @@ function Services() {
                 Explore Experiments
               </Button>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>
